@@ -1,0 +1,20 @@
+{
+  "publisher": "Sapien1 Pte. Ltd.",
+  "canonical": "https://sapien1.com/research/lerobot-split-normalization",
+  "version": "1.0.0",
+  "kind": "synthetic_metadata",
+  "method": "random.Random(22).sample",
+  "population": 800,
+  "seed": 22,
+  "episodes": 200,
+  "cameras": [
+    "left_high",
+    "left_wrist",
+    "right_high",
+    "right_wrist"
+  ],
+  "test_files": 160,
+  "held_out_episodes": 40,
+  "unit": "camera_view",
+  "rows": 800
+}

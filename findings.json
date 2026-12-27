@@ -1,0 +1,18 @@
+{
+  "file_split": {
+    "test_files": 160,
+    "train_files": 640,
+    "test_episodes": 119,
+    "shared_episodes": 118,
+    "affected_test_files": 156
+  },
+  "episode_split": {
+    "test_files": 160,
+    "train_files": 640,
+    "test_episodes": 40,
+    "shared_episodes": 0,
+    "affected_test_files": 0
+  },
+  "seed": 22,
+  "expected_affected_files": 158.758
+}
