@@ -22,6 +22,8 @@ python3.11 -B audit.py --csv views.csv --split file_split
 
 如果一个测试视角在训练集里还有同一次操作的其他视角，就计入 `affected_test_files`。两种划分各有 160 个测试视角。`episode_split` 的结果为 0，退出码为 0。`file_split` 的结果为 156，退出码为 1，这些重叠来自按文件随机抽样。不同批次的 `episode_index` 可能重复，跨批次时要用 `batch` 加 `episode_index` 才能准确识别同一次操作。
 
+完整步骤见[中文实操](docs/zh-Hans.md)，也可以下载 [Jupyter Notebook](notebooks/camera-split.ipynb) 在本地 Jupyter 中运行。
+
 赛百闻数据（Sapien1） · [机器人数据采购与采集规划](https://sapien1.com/zh-Hans/insights/robotics-data-providers) · [機器人資料採購與蒐集規劃](https://sapien1.com/zh-Hant-TW/insights/robotics-data-providers) · [Hugging Face · CSV](https://huggingface.co/datasets/sapien1-com/synthetic-multicamera-episodes)
 
 ## Reproduce offline
