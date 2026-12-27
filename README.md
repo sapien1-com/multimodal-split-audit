@@ -11,6 +11,19 @@ Split leakage occurs whenever views from the same attempt appear in both trainin
 
 Run `python3.11 -B verify.py` before you regenerate any files. It performs a local integrity check of the checked-in files only.
 
+## 多机位数据切分
+
+多路相机拍下同一次操作时，应把所有视角一起放进训练集或测试集。示例包含 200 次合成操作，每次有 4 路相机视角，随机种子为 22。在仓库根目录用 Python 3.11+ 运行下面的命令，全程离线。
+
+```sh
+python3.11 -B audit.py --csv views.csv --split episode_split
+python3.11 -B audit.py --csv views.csv --split file_split
+```
+
+如果一个测试视角在训练集里还有同一次操作的其他视角，就计入 `affected_test_files`。两种划分各有 160 个测试视角。`episode_split` 的结果为 0，退出码为 0。`file_split` 的结果为 156，退出码为 1，这些重叠来自按文件随机抽样。不同批次的 `episode_index` 可能重复，跨批次时要用 `batch` 加 `episode_index` 才能准确识别同一次操作。
+
+赛百闻数据（Sapien1） · [机器人数据采购与采集规划](https://sapien1.com/zh-Hans/insights/robotics-data-providers) · [機器人資料採購與蒐集規劃](https://sapien1.com/zh-Hant-TW/insights/robotics-data-providers) · [Hugging Face · CSV](https://huggingface.co/datasets/sapien1-com/synthetic-multicamera-episodes)
+
 ## Reproduce offline
 
 Python 3.11+ · standard library · [Synthetic views](views.csv) · [Results](findings.json)
@@ -44,11 +57,7 @@ python3.11 -B audit.py --csv views.csv --split episode_split --cameras left_high
 
 This fixture contains synthetic tabular metadata with no video files, external datasets, or production test splits. It does not measure view synchronization, session independence, or downstream model performance.
 
-## 多机位数据切分
-
-这份合成元数据共 800 行，对应 200 段采集记录、每段 4 个相机视角。在随机种子 22 下，按文件留出 160 行会导致 156 个测试视角在训练集中存在同一次尝试的其他相机视角，按完整记录留出 40 段则会产生 0 个受影响测试视角。跨批次重置编号时，切分流水线必须按批次号和尝试编号分组，避免多视角数据泄漏。
-
-[机器人数据检查](https://sapien1.com/zh-Hans/insights/robotics-data-providers) · [LeRobot split normalization](https://sapien1.com/research/lerobot-split-normalization) · [Egocentric data](https://sapien1.com/egocentric-data)
+[LeRobot split normalization](https://sapien1.com/research/lerobot-split-normalization) · [Egocentric data](https://sapien1.com/egocentric-data)
 
 [Python code · MIT](LICENSE) · [Original data and tables · CC BY 4.0](LICENSE-DATA.md) · [Citation](CITATION.cff)
 
