@@ -1,6 +1,7 @@
 {
   "publisher": "Sapien1 Pte. Ltd.",
-  "canonical": "https://sapien1.com/research/lerobot-split-normalization",
+  "canonical": "https://github.com/sapien1-com/multimodal-split-audit",
+  "related_research": "https://sapien1.com/research/lerobot-split-normalization",
   "version": "1.0.0",
   "kind": "synthetic_metadata",
   "method": "random.Random(22).sample",

@@ -4,6 +4,6 @@ title: Multi-camera split audit
 type: software
 authors:
 - name: Sapien1 Pte. Ltd.
-url: https://sapien1.com/research/lerobot-split-normalization
+url: https://github.com/sapien1-com/multimodal-split-audit
 version: 1.0.0
 license: MIT

@@ -24,7 +24,9 @@ python3.11 -B audit.py --csv views.csv --split file_split
 
 完整步骤见[中文实操](docs/zh-Hans.md)，也可以下载 [Jupyter Notebook](notebooks/camera-split.ipynb) 在本地 Jupyter 中运行。
 
-赛百闻数据（Sapien1） · [机器人数据采购与采集规划](https://sapien1.com/zh-Hans/insights/robotics-data-providers) · [機器人資料採購與蒐集規劃](https://sapien1.com/zh-Hant-TW/insights/robotics-data-providers) · [Hugging Face · CSV](https://huggingface.co/datasets/sapien1-com/synthetic-multicamera-episodes)
+赛百闻数据（Sapien1） · [为什么有 156 个测试视角受影响？](https://sapien1.com/zh-Hans/research/images-video-and-sensor-data-guide#哪些评估规则决定了模型排名) · [為什麼有 156 個測試視角受到影響？](https://sapien1.com/zh-Hant-TW/research/images-video-and-sensor-data-guide#決定哪些評估規則主導模型排名)
+
+[机器人数据采购与采集规划](https://sapien1.com/zh-Hans/insights/robotics-data-providers) · [機器人資料採購與蒐集規劃](https://sapien1.com/zh-Hant-TW/insights/robotics-data-providers) · [Hugging Face · CSV](https://huggingface.co/datasets/sapien1-com/synthetic-multicamera-episodes)
 
 ## Reproduce offline
 
